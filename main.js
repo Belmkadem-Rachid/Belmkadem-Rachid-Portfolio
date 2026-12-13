@@ -94,8 +94,9 @@ const swiperWork = new Swiper('.work__swiper', {
     clickable: true,
   },
   autoplay: {
-    delay: 3000,
+    delay: 5000,
     disableOnInteraction: false,
+    pauseOnMouseEnter: true,
   },
 
   breakpoints: {
@@ -110,6 +111,24 @@ const workPrev = document.querySelector('.work__prev')
 const workNext = document.querySelector('.work__next')
 if (workPrev) workPrev.addEventListener('click', () => swiperWork.slidePrev())
 if (workNext) workNext.addEventListener('click', () => swiperWork.slideNext())
+
+// Start the work carousel on the first (newest) project and only begin
+// autoplay once the section is on screen, so visitors always see card 1 first
+swiperWork.autoplay.stop()
+swiperWork.slideToLoop(0, 0)
+const workSection = document.querySelector('.work__swiper')
+if (workSection && 'IntersectionObserver' in window) {
+  const workObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      swiperWork.slideToLoop(0, 0)
+      swiperWork.autoplay.start()
+      workObserver.disconnect()
+    }
+  }, { threshold: 0.4 })
+  workObserver.observe(workSection)
+} else {
+  swiperWork.autoplay.start()
+}
 
 /*=============== EXPERIENCE TABS ===============*/
 const experienceTabs = document.querySelectorAll('.experience__tab'),
