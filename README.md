@@ -1,9 +1,8 @@
-@"
 # Belmkadem-Rachid-Portfolio
 
 Personal portfolio site built with plain HTML, CSS, and vanilla JavaScript -- no frameworks, no build step.
 
-**Live site:** [add your GitHub Pages URL here once you enable Pages]
+**Live site:** https://belmkadem-rachid.github.io/Belmkadem-Rachid-Portfolio/
 
 ## About
 
@@ -30,23 +29,26 @@ at the intersection of data analysis and discourse/text analysis.
 
 No build tools or dependencies required.
 
+```
 git clone https://github.com/Belmkadem-Rachid/Belmkadem-Rachid-Portfolio.git
 cd Belmkadem-Rachid-Portfolio
+```
 
 Then just open index.html in your browser, or use the VS Code Live Server extension
 for auto-reload while editing.
 
 ## Structure
 
+```
 Belmkadem-Rachid-Portfolio/
 - index.html      (all page content/markup)
 - styles.css      (all styling, theming, and responsive breakpoints)
 - main.js         (theme toggle, carousels, scroll effects, network animation)
 - images/         (project screenshots, profile photo, backgrounds)
 - cv/             (downloadable CV/resume)
+```
 
 ## License
 
 Personal project -- feel free to use this as a structural reference, but please don't
 copy the content/branding as your own.
-"@ | Set-Content -Path README.md -Encoding UTF8
